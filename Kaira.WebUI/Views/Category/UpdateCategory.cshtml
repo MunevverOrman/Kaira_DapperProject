@@ -1,0 +1,16 @@
+﻿@model UpdateCategoryDto
+@{
+    ViewData["Title"] = "UpdateCategory";
+  
+}
+
+<h1> Kategori Güncelle</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="CategoryId" />
+    <label>Kategori adı</label>
+    <input type="text" asp-for="Name" class="form-control" placeholder="Kategori Adı" />
+    <br />
+    <button class="btn btn-primary">güncelle</button>
+</form>
+

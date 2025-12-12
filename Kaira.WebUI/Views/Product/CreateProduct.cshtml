@@ -1,0 +1,36 @@
+﻿@model CreateProductDto
+@{
+    ViewData["Title"] = "CreateProduct";
+ 
+}
+
+<h1>Yeni ürün oluştur</h1>
+
+<form method="post">
+
+    <label>Ürün Adı</label>
+    <input type="text" asp-for="Name" class="form-control" required />
+    <br />
+
+    <label>Açıklama</label>
+    <input type="text" asp-for="Description" class="form-control" required />
+    <br />
+
+    <label>Görsel Url</label>
+    <input type="text" asp-for="ImageUrl" class="form-control" required />
+    <br />
+
+    <label>Fiyat</label>
+    <input type="number" asp-for="Price" class="form-control" required />
+    <br />
+
+    <label>Kategori</label>
+    <select asp-for="CategoryId"
+            asp-items="ViewBag.Categories"
+            class="form-control">
+    </select>
+    <br />
+
+    <button class="btn btn-primary">Kaydet</button>
+
+</form>
