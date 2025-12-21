@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ResultProductDto>
+@{
+    ViewData["Title"] = "Default";
+  
+}
+
+
+<section id="new-arrival" class="new-arrival product-carousel py-5 position-relative overflow-hidden">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mt-5 mb-3">
+            <h4 class="text-uppercase">Yeni Gelenler</h4>
+            <a href="index.html" class="btn-link">Tüm Ürünleri Görüntüle</a>
+        </div>
+        <div class="swiper product-swiper open-up" data-aos="zoom-out">
+            <div class="swiper-wrapper d-flex">
+                @foreach (var item in Model)
+                {
+                    <div class="swiper-slide">
+                        <div class="product-item image-zoom-effect link-effect">
+                            <div class="image-holder position-relative">
+                                <a href="/Product/Detail/@item.ProductId">
+                                    <img src="@item.ImageUrl"
+                                         alt="@item.Name"
+                                         class="product-image img-fluid">
+                                </a>
+
+                                <a href="#" class="btn-icon btn-wishlist">
+                                    <svg width="24" height="24" viewBox="0 0 24 24">
+                                        <use xlink:href="#heart"></use>
+                                    </svg>
+                                </a>
+
+                                <div class="product-content">
+                                    <h5 class="element-title text-uppercase fs-5 mt-3">
+                                        <a href="/Product/Detail/@item.ProductId">
+                                            @item.Name
+                                        </a>
+                                    </h5>
+                                    <a href="#" class="text-decoration-none" data-after="Sepete Ekle">
+                                        <span>@item.Price.ToString("N0") ₺</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+               
+            </div>
+           
+        </div>
+      
+    </div>
+</section>

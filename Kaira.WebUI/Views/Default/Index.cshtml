@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_KairaLayout.cshtml";
+}
+
+
+
+
+@await Component.InvokeAsync("_DefaultBillboardComponent")
+
+@await Component.InvokeAsync("_DefaultFeatureComponent")
+
+@await Component.InvokeAsync("_DefaultCategoryComponent")
+
+@await Component.InvokeAsync("_DefaultNewArrivalComponent")
+
+@await Component.InvokeAsync("_DefaultCollectionComponent")
+
+@await Component.InvokeAsync("_DefaultBestSellersComponent")
+
+@await Component.InvokeAsync("_DefaultVideoComponent")
+
+@await Component.InvokeAsync("_DefaultTestimonialsComponent")
+
+@await Component.InvokeAsync("_DefaultRelatedProductsComponent")
+
+@await Component.InvokeAsync("_DefaultBlogComponent")
+
+@await Component.InvokeAsync("_DefaultLogoBarComponent")
+
+@await Component.InvokeAsync("_DefaultNewsletterComponent")
+
+@await Component.InvokeAsync("_DefaultInstagramComponent")
+
+@section Scripts {
+    <script>
+        async function askFashionAI() {
+            const inputEl = document.getElementById("fashionInput");
+            const btn = document.getElementById("fashionBtn");
+            const wrap = document.getElementById("fashionResultWrap");
+            const resultEl = document.getElementById("fashionResult");
+            const errorEl = document.getElementById("fashionError");
+
+            const input = (inputEl.value || "").trim();
+
+   
+            errorEl.classList.add("d-none");
+            errorEl.textContent = "";
+            wrap.classList.add("d-none");
+            resultEl.textContent = "";
+
+            if (!input) {
+                errorEl.textContent = "Lütfen tarzınızı kısaca yazın. (Örn: spor-şık, siyah, günlük)";
+                errorEl.classList.remove("d-none");
+                inputEl.focus();
+                return;
+            }
+
+            btn.disabled = true;
+            const oldText = btn.textContent;
+            btn.textContent = "Öneri Oluşturuluyor";
+
+            try {
+                const res = await fetch('/FashionAssistant/Ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                    body: `userPrompt=${encodeURIComponent(input)}`
+                });
+
+                const text = await res.text();
+
+              
+                wrap.classList.remove("d-none");
+                resultEl.textContent = text;
+            }
+            catch (e) {
+                errorEl.textContent = "Bir hata oluştu. Tekrar dener misin?";
+                errorEl.classList.remove("d-none");
+            }
+            finally {
+                btn.disabled = false;
+                btn.textContent = oldText;
+            }
+        }
+
+        function clearFashionResult() {
+            document.getElementById("fashionInput").value = "";
+            document.getElementById("fashionResult").textContent = "";
+            document.getElementById("fashionResultWrap").classList.add("d-none");
+
+            const errorEl = document.getElementById("fashionError");
+            errorEl.textContent = "";
+            errorEl.classList.add("d-none");
+        }
+    </script>
+}
+
+
+
+

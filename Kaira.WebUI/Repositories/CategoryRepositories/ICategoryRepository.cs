@@ -5,6 +5,7 @@ namespace Kaira.WebUI.Repositories.CategoryRepositories
     public interface ICategoryRepository
     {
         Task<IEnumerable<ResultCategoryDto>> GetAllAsync();
+        Task<List<ResultCategoryDto>>GetTop3Async();
         Task<UpdateCategoryDto> GetByIdAsync(int id);
         Task CreateAsync(CreateCategoryDto dto);
         Task UpdateAsync(UpdateCategoryDto dto);

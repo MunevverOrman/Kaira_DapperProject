@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <title>Kaira - Bootstrap 5 Moda Mağazası Şablonu</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="author" content="TemplatesJungle">
+    <meta name="keywords" content="ecommerce,fashion,store">
+    <meta name="description" content="Bootstrap 5 Moda Mağazası HTML CSS Şablonu">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+
+    <link rel="stylesheet" type="text/css" href="~/kaira-1.0.0/css/vendor.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/kaira-1.0.0/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Marcellus&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="homepage">
+
+    <!-- SVG defs (aynı) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <defs>
+            <!-- ... tüm symbol tanımları aynı kalsın ... -->
+        </defs>
+    </svg>
+
+    <div class="preloader text-white fs-6 text-uppercase overflow-hidden"></div>
+
+    <!-- Search Popup -->
+    <div class="search-popup">
+        <div class="search-popup-container">
+
+            <form role="search" method="get" class="form-group" action="">
+                <input type="search" id="search-form" class="form-control border-0 border-bottom"
+                       placeholder="Yazın ve Enter'a basın" value="" name="s" />
+                <button type="submit" class="search-submit border-0 position-absolute bg-white"
+                        style="top: 15px;right: 15px;">
+                    <svg class="search" width="24" height="24">
+                        <use xlink:href="#search"></use>
+                    </svg>
+                </button>
+            </form>
+
+            <h5 class="cat-list-title">Kategorilere Göz At</h5>
+
+            <ul class="cat-list">
+                <li class="cat-list-item"><a href="#" title="Ceketler">Ceketler</a></li>
+                <li class="cat-list-item"><a href="#" title="Tişörtler">Tişörtler</a></li>
+                <li class="cat-list-item"><a href="#" title="El Çantaları">El Çantaları</a></li>
+                <li class="cat-list-item"><a href="#" title="Aksesuarlar">Aksesuarlar</a></li>
+                <li class="cat-list-item"><a href="#" title="Kozmetik">Kozmetik</a></li>
+                <li class="cat-list-item"><a href="#" title="Elbiseler">Elbiseler</a></li>
+                <li class="cat-list-item"><a href="#" title="Tulumlar">Tulumlar</a></li>
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart" aria-labelledby="Sepetim">
+        <div class="offcanvas-header justify-content-center">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="order-md-last">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-primary">Sepetiniz</span>
+                    <span class="badge bg-primary rounded-pill">3</span>
+                </h4>
+
+                <ul class="list-group mb-3">
+                    <li class="list-group-item d-flex justify-content-between lh-sm">
+                        <div>
+                            <h6 class="my-0">Growers cider</h6>
+                            <small class="text-body-secondary">Kısa açıklama</small>
+                        </div>
+                        <span class="text-body-secondary">$12</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between lh-sm">
+                        <div>
+                            <h6 class="my-0">Fresh grapes</h6>
+                            <small class="text-body-secondary">Kısa açıklama</small>
+                        </div>
+                        <span class="text-body-secondary">$8</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between lh-sm">
+                        <div>
+                            <h6 class="my-0">Heinz tomato ketchup</h6>
+                            <small class="text-body-secondary">Kısa açıklama</small>
+                        </div>
+                        <span class="text-body-secondary">$5</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Toplam (USD)</span>
+                        <strong>$20</strong>
+                    </li>
+                </ul>
+
+                <button class="w-100 btn btn-primary btn-lg" type="submit">Ödemeye Devam Et</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-light text-uppercase fs-6 p-3 border-bottom align-items-center">
+        <div class="container-fluid">
+            <div class="row justify-content-between align-items-center w-100">
+
+                <div class="col-auto">
+                    <a class="navbar-brand text-white" href="~/kaira-1.0.0/index.html">
+                        <!-- SVG LOGO: SENDEKİYLE AYNI KALSIN -->
+                        <svg width="112" height="45" viewBox="0 0 112 45" xmlns="http://www.w3.org/2000/svg" fill="#111">
+                            <path d="M2.51367 34.9297C2.58398 34.6836 ... (senin dosyandaki path aynen kalsın) ... Z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="col-auto">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                            aria-controls="offcanvasNavbar">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                         aria-labelledby="offcanvasNavbarLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menü</h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                    aria-label="Kapat"></button>
+                        </div>
+
+                        <div class="offcanvas-body">
+                            <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle active" href="#" id="dropdownHome" data-bs-toggle="dropdown"
+                                       aria-haspopup="true" aria-expanded="false">Ana Sayfa</a>
+                                    <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownHome">
+                                        <li><a href="~/kaira-1.0.0/index.html" class="dropdown-item item-anchor">Ana Sayfa Düzeni 1</a></li>
+                                        <li><a href="~/kaira-1.0.0/index.html" class="dropdown-item item-anchor">Ana Sayfa Düzeni 2</a></li>
+                                        <li><a href="~/kaira-1.0.0/index.html" class="dropdown-item item-anchor">Ana Sayfa Düzeni 3</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Ana Sayfa Düzeni 4</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="dropdownShop" data-bs-toggle="dropdown"
+                                       aria-haspopup="true" aria-expanded="false">Mağaza</a>
+                                    <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (Kenar Menü)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (3 Sütun)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (3 Sütun Geniş)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (4 Sütun)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (4 Sütun Geniş)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (6 Sütun)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Mağaza (6 Sütun Geniş)</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Ürün Detay</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Ürün Detay V2</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="dropdownBlog" data-bs-toggle="dropdown"
+                                       aria-haspopup="true" aria-expanded="false">Blog</a>
+                                    <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownBlog">
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Klasik Blog</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Kenar Menü Blog Grid</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">4 Sütun Blog Grid</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Kenar Menü Yok</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Sağ Kenar Menü</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Yazı Detay</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Yazı Detay (Kenar Menü Yok)</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="dropdownPages" data-bs-toggle="dropdown"
+                                       aria-haspopup="true" aria-expanded="false">Sayfalar</a>
+                                    <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownPages">
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Hakkımızda</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Sepet</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Ödeme</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Yakında</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">İletişim</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Hata Sayfası</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">SSS</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Hesabım</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Sipariş Takibi</a></li>
+                                        <li><a href="index.html" class="dropdown-item item-anchor">Favoriler</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">Blog</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">İletişim</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3 col-lg-auto">
+                    <ul class="list-unstyled d-flex m-0">
+                        <li class="d-none d-lg-block">
+                            <a href="index.html" class="text-uppercase mx-3">
+                                Favoriler <span class="wishlist-count">(0)</span>
+                            </a>
+                        </li>
+                        <li class="d-none d-lg-block">
+                            <a href="index.html" class="text-uppercase mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                               aria-controls="offcanvasCart">
+                                Sepet <span class="cart-count">(0)</span>
+                            </a>
+                        </li>
+
+                        <li class="d-lg-none">
+                            <a href="#" class="mx-2">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <use xlink:href="#heart"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="d-lg-none">
+                            <a href="#" class="mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                               aria-controls="offcanvasCart">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <use xlink:href="#cart"></use>
+                                </svg>
+                            </a>
+                        </li>
+
+                        <li class="search-box mx-2">
+                            <a href="#search" class="search-button">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <use xlink:href="#search"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer id="footer" class="mt-5">
+        <div class="container">
+            <div class="row d-flex flex-wrap justify-content-between py-5">
+                <div class="col-md-3 col-sm-6">
+                    <div class="footer-menu footer-menu-001">
+                        <div class="footer-intro mb-4">
+                            <a href="index.html">
+                                <img src="~/kaira-1.0.0/images/main-logo.png" alt="logo">
+                            </a>
+                        </div>
+                        <p>
+                            Şıklığı ve konforu bir araya getiren koleksiyonlarla gardırobunu yenile.
+                            Her stile uygun parçalar seni bekliyor.
+                        </p>
+                        <div class="social-links">
+                            <ul class="list-unstyled d-flex flex-wrap gap-3">
+                                <li>
+                                    <a href="#" class="text-secondary">
+                                        <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#facebook"></use></svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-secondary">
+                                        <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#twitter"></use></svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-secondary">
+                                        <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#youtube"></use></svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-secondary">
+                                        <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#pinterest"></use></svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-secondary">
+                                        <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#instagram"></use></svg>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="footer-menu footer-menu-002">
+                        <h5 class="widget-title text-uppercase mb-4">Hızlı Bağlantılar</h5>
+                        <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
+                            <li class="menu-item"><a href="index.html" class="item-anchor">Ana Sayfa</a></li>
+                            <li class="menu-item"><a href="index.html" class="item-anchor">Hakkımızda</a></li>
+                            <li class="menu-item"><a href="blog.html" class="item-anchor">Hizmetler</a></li>
+                            <li class="menu-item"><a href="styles.html" class="item-anchor">Ürün Detay</a></li>
+                            <li class="menu-item"><a href="#" class="item-anchor">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="footer-menu footer-menu-003">
+                        <h5 class="widget-title text-uppercase mb-4">Yardım & Bilgi</h5>
+                        <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
+                            <li class="menu-item"><a href="#" class="item-anchor">Siparişinizi Takip Edin</a></li>
+                            <li class="menu-item"><a href="#" class="item-anchor">İade + Değişim</a></li>
+                            <li class="menu-item"><a href="#" class="item-anchor">Kargo + Teslimat</a></li>
+                            <li class="menu-item"><a href="#" class="item-anchor">Bize Ulaşın</a></li>
+                            <li class="menu-item"><a href="#" class="item-anchor">Kolayca Bulun</a></li>
+                            <li class="menu-item"><a href="index.html" class="item-anchor">SSS</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="footer-menu footer-menu-004 border-animation-left">
+                        <h5 class="widget-title text-uppercase mb-4">Bize Ulaşın</h5>
+                        <p>
+                            Sorunuz veya öneriniz mi var?
+                            <a href="mailto:contact@yourcompany.com" class="item-anchor">contact@yourcompany.com</a>
+                        </p>
+                        <p>
+                            Desteğe mi ihtiyacınız var? Bizi arayın.
+                            <a href="tel:+43 720 11 52 78" class="item-anchor">+43 720 11 52 78</a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="border-top py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 d-flex flex-wrap">
+                        <div class="shipping">
+                            <span>Kargo Firmalarımız:</span>
+                            <img src="images/arct-icon.png" alt="icon">
+                            <img src="images/dhl-logo.png" alt="icon">
+                        </div>
+                        <div class="payment-option">
+                            <span>Ödeme Seçenekleri:</span>
+                            <img src="images/visa-card.png" alt="card">
+                            <img src="images/paypal-card.png" alt="card">
+                            <img src="images/master-card.png" alt="card">
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p>
+                            © Telif Hakkı 2022 Kaira. Tüm hakları saklıdır.
+                            Tasarım: <a href="https://templatesjungle.com" target="_blank">TemplatesJungle</a>
+                            Dağıtım: <a href="https://themewagon.com" target="blank">ThemeWagon</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/kaira-1.0.0/js/jquery.min.js"></script>
+    <script src="~/kaira-1.0.0/js/plugins.js"></script>
+    <script src="~/kaira-1.0.0/js/SmoothScroll.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+            crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="~/kaira-1.0.0/js/script.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+
+</body>
+
+</html>

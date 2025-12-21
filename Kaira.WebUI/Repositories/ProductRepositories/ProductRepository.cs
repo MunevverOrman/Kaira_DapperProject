@@ -45,6 +45,14 @@ namespace Kaira.WebUI.Repositories.ProductRepositories
             return _db.QueryFirstOrDefaultAsync<UpdateProductDto>(query, parameters);
         }
 
+        public async Task<List<ResultProductDto>> GetLastAddedProductsAsync(int take)
+        {
+            string query = "SELECT TOP (@Take) *FROM Products ORDER BY CreatedDate DESC";
+            var values = await _db.QueryAsync<ResultProductDto>(query, new { Take = take });
+            return values.ToList();
+        }
+
+
         public Task UpdateAsync(UpdateProductDto productdto)
         {
             string query = "UPDATE Products SET Name = @Name, ImageUrl = @ImageUrl, Description = @Description, " +

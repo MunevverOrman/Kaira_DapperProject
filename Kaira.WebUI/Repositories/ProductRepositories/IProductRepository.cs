@@ -13,5 +13,8 @@ namespace Kaira.WebUI.Repositories.ProductRepositories
         Task UpdateAsync(UpdateProductDto productdto);
 
         Task DeleteAsync(int id);
+
+        Task<List<ResultProductDto>> GetLastAddedProductsAsync(int take);
+
     }
 }

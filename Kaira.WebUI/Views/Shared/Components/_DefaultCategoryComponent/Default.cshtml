@@ -1,0 +1,33 @@
+﻿@using Kaira.WebUI.DTOs.CategoryDtos
+@model IEnumerable<ResultCategoryDto>
+
+<section class="categories overflow-hidden">
+    <div class="container">
+        <div class="open-up" data-aos="zoom-out">
+            <div class="row">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-5 mb-3">
+            <h4 class="text-uppercase">Kategoriler</h4>
+          
+        </div>
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="cat-item image-zoom-effect">
+                            <div class="image-holder">
+                                <a href="index.html">
+                                    <img src="@item.ImageUrl" alt="categories" class="product-image img-fluid">
+                                </a>
+                            </div>
+                            <div class="category-content">
+                                <div class="product-button">
+                                    <a href="index.html" class="btn btn-common text-uppercase">@item.Name</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>

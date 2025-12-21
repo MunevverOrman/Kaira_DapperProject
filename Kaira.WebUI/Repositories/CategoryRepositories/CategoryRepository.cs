@@ -38,6 +38,14 @@ namespace Kaira.WebUI.Repositories.CategoryRepositories
             return await _db.QueryFirstOrDefaultAsync<UpdateCategoryDto>(query, parameters);
         }
 
+        public async Task<List<ResultCategoryDto>> GetTop3Async()
+        {
+            string query = "Select Top(3) CategoryId,Name,ImageUrl From Categories order by CategoryId ASC";
+            var values = await _db.QueryAsync<ResultCategoryDto>(query);
+            return values.ToList();
+
+        }
+
         public async Task UpdateAsync(UpdateCategoryDto categoryDto)
         {
             string query = "UPDATE Categories SET Name = @Name WHERE CategoryId = @CategoryId";
