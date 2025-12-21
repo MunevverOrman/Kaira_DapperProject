@@ -26,6 +26,7 @@ Google Gemini API entegrasyonu ile kullanıcıların seçtiği ürünlere göre 
  AdminLTE 3 Template ve Bootstrap 5 kullanılarak mobil uyumlu ve kullanıcı dostu tasarım.
 
 🛠️ Kullanılan Teknolojiler
+
 Backend
 🔹ASP.NET Core 9.0
 🔹C#
