@@ -6,7 +6,7 @@ namespace Kaira.WebUI.Repositories.ProductRepositories
     {
         Task<IEnumerable<ResultProductDto>> GetAllAsync();
 
-        Task<UpdateProductDto> GetByIdAsync(int id);
+        Task<UpdateProductDto?> GetByIdAsync(int id);
 
         Task CreateAsync(CreateProductDto productdto);
 

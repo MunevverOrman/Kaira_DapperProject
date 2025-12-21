@@ -12,10 +12,12 @@ namespace Kaira.WebUI.Repositories.CollectionRepositories
 
         public async Task CreateAsync(CreateCollectionDto collectionDto)
         {
-           string query="Insert into Collections(ImageUrl,Title,Description) Values (@ImageUrl,@Title,@Description)";
-            var parameters=new DynamicParameters(collectionDto);
-            await _db.ExecuteAsync(query,parameters);
+            string query = @"INSERT INTO Collections (ImageUrl, Title, Description, ButtonText, ButtonUrl, IsActive, CreatedDate)
+                     VALUES (@ImageUrl, @Title, @Description, @ButtonText, @ButtonUrl, @IsActive, GETDATE())";
+
+            await _db.ExecuteAsync(query, collectionDto);
         }
+
 
         public async Task DeleteAsync(int id)
         {
@@ -31,21 +33,27 @@ namespace Kaira.WebUI.Repositories.CollectionRepositories
             return await _db.QueryAsync<ResultCollectionDto>(query);
         }
 
-        public async Task<UpdateCollectionDto> GetByIdAsync(int id)
+        public async Task<UpdateCollectionDto?> GetByIdAsync(int id)
         {
-            string query="Select*from Collections where CollectionId=@CollectionId";
-            var parameters=new DynamicParameters();
-            parameters.Add("CollectionId",id);
-            return await _db.QueryFirstOrDefaultAsync<UpdateCollectionDto>(query,parameters);
+            string query = "Select * from Collections where CollectionId=@CollectionId";
+            return await _db.QueryFirstOrDefaultAsync<UpdateCollectionDto>(query, new { CollectionId = id });
         }
 
-        public Task UpdateAsync(UpdateCollectionDto collectionDto)
-        {
-            string query="Update Collections set ImageUrl=@ImageUrl,Title=@Title,Description=@Description where CollectionId=@CollectionId";
-            var parameters=new DynamicParameters(collectionDto);
-            return _db.ExecuteAsync(query,parameters);
 
+        public async Task UpdateAsync(UpdateCollectionDto collectionDto)
+        {
+            string query = @"UPDATE Collections SET
+                     ImageUrl=@ImageUrl,
+                     Title=@Title,
+                     Description=@Description,
+                     ButtonText=@ButtonText,
+                     ButtonUrl=@ButtonUrl,
+                     IsActive=@IsActive
+                     WHERE CollectionId=@CollectionId";
+
+            await _db.ExecuteAsync(query, collectionDto);
         }
+
         public async Task<ResultCollectionDto?> GetActiveAsync()
         {
             string query = @"

@@ -12,7 +12,11 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li>
+                    <li class="breadcrumb-item">
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            Dashboard
+                        </a>
+                    </li>
                     <li class="breadcrumb-item active">Yeni Kategori</li>
                 </ol>
             </div>
@@ -20,14 +24,14 @@
     </div>
 </section>
 
-<section class="content">
+<section class="content pt-3">
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-6">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
 
-                <div class="card card-success">
+                <div class="card card-success shadow-sm">
                     <div class="card-header">
-                        <h3 class="card-title">Kategori Bilgileri</h3>
+                        <h3 class="card-title mb-0">Kategori Bilgileri</h3>
                     </div>
 
                     <form method="post">
@@ -35,20 +39,24 @@
 
                             <div class="form-group">
                                 <label>Kategori Adı</label>
-                                <input type="text"
-                                       asp-for="Name"
+                                <input asp-for="Name"
                                        class="form-control"
                                        placeholder="Kategori adını giriniz" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
                             </div>
 
                         </div>
 
                         <div class="card-footer d-flex justify-content-between">
-                            <a href="/Category/Index" class="btn btn-secondary">
-                                <i class="fas fa-arrow-left"></i> Geri Dön
+                            <a asp-area="Admin"
+                               asp-controller="Category"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+                                <i class="fas fa-arrow-left mr-1"></i> Geri Dön
                             </a>
+
                             <button type="submit" class="btn btn-success">
-                                <i class="fas fa-plus"></i> Kaydet
+                                <i class="fas fa-save mr-1"></i> Kaydet
                             </button>
                         </div>
                     </form>

@@ -32,21 +32,18 @@ namespace Kaira.WebUI.Repositories.VideoRepositories
             return await _db.QueryAsync<ResultVideoDto>(query);
         }
 
-        public async Task<UpdateVideoDto> GetByIdAsync(int id)
+        public async Task<UpdateVideoDto?> GetByIdAsync(int id)
         {
-            string query = "Select*from Videos where VideoId=@VideoId";
-            var parameters = new DynamicParameters();
-            parameters.Add("VideoId", id);
-            return await _db.QueryFirstOrDefaultAsync<UpdateVideoDto>(query, parameters);
-
+            string query = "Select * from Videos where VideoId=@VideoId";
+            return await _db.QueryFirstOrDefaultAsync<UpdateVideoDto>(query, new { VideoId = id });
         }
+        
 
-        public async Task<ResultVideoDto> GetFirstAsync()
+        public async Task<ResultVideoDto?> GetFirstAsync()
         {
             string query = "SELECT TOP 1 * FROM Videos ORDER BY VideoId DESC";
             return await _db.QueryFirstOrDefaultAsync<ResultVideoDto>(query);
         }
-
 
         public async Task UpdateAsync(UpdateVideoDto videoDto)
         {

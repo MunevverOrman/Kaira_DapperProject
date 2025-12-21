@@ -4,8 +4,9 @@ using Kaira.WebUI.Repositories.ProductRepositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace Kaira.WebUI.Controllers
+namespace Kaira.WebUI.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     public class ProductController(IProductRepository _productRepository,
                                     ICategoryRepository _categoryRepository) : Controller
     {

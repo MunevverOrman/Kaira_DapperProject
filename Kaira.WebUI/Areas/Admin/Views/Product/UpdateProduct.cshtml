@@ -1,0 +1,91 @@
+﻿@model UpdateProductDto
+@{
+    ViewData["Title"] = "Ürün Güncelle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Ürün Güncelle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a asp-area="Admin" asp-controller="Product" asp-action="Index">Ürünler</a>
+                    </li>
+                    <li class="breadcrumb-item active">Güncelle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content pt-3">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-7">
+
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">Ürün Bilgileri</h3>
+                    </div>
+
+                    <form method="post">
+                        <div class="card-body">
+
+                            <input type="hidden" asp-for="ProductId" />
+
+                            <div class="form-group">
+                                <label>Ürün Adı</label>
+                                <input asp-for="Name" class="form-control" required />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="3" required></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Görsel URL</label>
+                                <input asp-for="ImageUrl" class="form-control" required />
+                                <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fiyat (₺)</label>
+                                <input asp-for="Price" type="number" class="form-control" min="0" step="0.01" required />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Kategori</label>
+                                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control" required>
+                                    <option value="">Kategori Seçiniz</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer d-flex justify-content-between">
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left mr-1"></i> Geri Dön
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save mr-1"></i> Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

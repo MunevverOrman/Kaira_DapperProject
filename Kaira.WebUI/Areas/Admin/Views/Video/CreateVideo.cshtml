@@ -1,0 +1,48 @@
+﻿@model Kaira.WebUI.DTOs.VideoDtos.CreateVideoDto
+@{
+    ViewData["Title"] = "Yeni Video";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content pt-3">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-7">
+
+                <div class="card card-success shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">Yeni Video Ekle</h3>
+                    </div>
+
+                    <form method="post">
+                        <div class="card-body">
+
+                            <div class="form-group">
+                                <label>Video URL</label>
+                                <input asp-for="Url" class="form-control"
+                                       placeholder="Örn: https://www.youtube.com/watch?v=..." />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Arka Plan Görsel URL</label>
+                                <input asp-for="BackgroundImageUrl" class="form-control"
+                                       placeholder="Örn: ~/images/video-bg.jpg" />
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer d-flex justify-content-between">
+                            <a asp-area="Admin" asp-controller="Video" asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left mr-1"></i> Geri Dön
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save mr-1"></i> Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

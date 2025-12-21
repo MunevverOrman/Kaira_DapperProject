@@ -1,4 +1,5 @@
 using Kaira.WebUI.Context;
+using Kaira.WebUI.Repositories.BrandRepositories;
 using Kaira.WebUI.Repositories.CategoryRepositories;
 using Kaira.WebUI.Repositories.CollectionRepositories;
 using Kaira.WebUI.Repositories.ProductRepositories;
@@ -13,6 +14,8 @@ builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICollectionRepository, CollectionRepository>();
 builder.Services.AddScoped<ITestimonialRepository, TestimonialRepository>();
 builder.Services.AddScoped<IVideoRepository, VideoRepository>();
+builder.Services.AddScoped<IBrandRepository, BrandRepository>();
+
 builder.Services.AddScoped<GeminiFashionService>();
 
 
@@ -38,6 +41,10 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",

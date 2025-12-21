@@ -32,13 +32,12 @@ namespace Kaira.WebUI.Repositories.TestimonialRepositories
 
         }
 
-        public async Task<UpdateTestimonialDto> GetByIdAsync(int id)
+        public async Task<UpdateTestimonialDto?> GetByIdAsync(int id)
         {
-           string query="Select*from Testimonials where TestimonialId=@TestimonialId";
-            var parameters=new DynamicParameters();
-            parameters.Add("TestimonialId",id);
-            return await _db.QueryFirstOrDefaultAsync<UpdateTestimonialDto>(query,parameters);
+            string query = "Select * from Testimonials where TestimonialId=@TestimonialId";
+            return await _db.QueryFirstOrDefaultAsync<UpdateTestimonialDto>(query, new { TestimonialId = id });
         }
+
 
         public Task UpdateAsync(UpdateTestimonialDto testimonialDto)
         {

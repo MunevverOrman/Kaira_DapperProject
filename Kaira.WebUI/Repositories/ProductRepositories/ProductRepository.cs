@@ -37,12 +37,12 @@ namespace Kaira.WebUI.Repositories.ProductRepositories
         }
 
 
-        public Task<UpdateProductDto> GetByIdAsync(int id)
+        public async Task<UpdateProductDto> GetByIdAsync(int id)
         {
             string query = "SELECT * FROM Products WHERE ProductId = @ProductId";
             var parameters = new DynamicParameters();
             parameters.Add("ProductId", id);
-            return _db.QueryFirstOrDefaultAsync<UpdateProductDto>(query, parameters);
+            return await _db.QueryFirstOrDefaultAsync<UpdateProductDto>(query, parameters);
         }
 
         public async Task<List<ResultProductDto>> GetLastAddedProductsAsync(int take)

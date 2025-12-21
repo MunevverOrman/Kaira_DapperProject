@@ -7,7 +7,7 @@ namespace Kaira.WebUI.Repositories.TestimonialRepositories
     {
         Task<IEnumerable<ResultTestimonialDto>> GetAllAsync();
 
-        Task<UpdateTestimonialDto> GetByIdAsync(int id);
+        Task<UpdateTestimonialDto?> GetByIdAsync(int id);
 
         Task CreateAsync(CreateTestimonialDto testimonialDto);
 
